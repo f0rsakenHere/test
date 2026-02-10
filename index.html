@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learning GitHub</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-1: #0f172a; /* deep navy */
+        --bg-2: #071029; /* darker */
+        --card: rgba(255, 255, 255, 0.06);
+        --glass: rgba(255, 255, 255, 0.04);
+        --accent: #7c5cff;
+        --muted: #9aa4b2;
+        --glass-border: rgba(255, 255, 255, 0.06);
+        --glass-blur: 8px;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family:
+          "Inter",
+          system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          "Helvetica Neue",
+          Arial;
+        background:
+          radial-gradient(
+            1200px 600px at 10% 10%,
+            rgba(124, 92, 255, 0.12),
+            transparent
+          ),
+          linear-gradient(180deg, var(--bg-1), var(--bg-2));
+        color: #e6eef8;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        padding: 48px 24px;
+      }
+      .wrap {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding-bottom: 56px; /* ensure footer has breathing room */
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .logo {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, var(--accent), #4bd5ff);
+        box-shadow: 0 6px 20px rgba(124, 92, 255, 0.18);
+        font-size: 24px;
+      }
+      h1 {
+        font-size: 28px;
+        margin: 0;
+        font-weight: 700;
+      }
+      p.lead {
+        color: var(--muted);
+        margin: 6px 0 0;
+        font-size: 14px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 28px;
+        align-items: center;
+        margin-bottom: 28px;
+      }
+      .card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.02)
+        );
+        border: 1px solid var(--glass-border);
+        backdrop-filter: blur(var(--glass-blur));
+        padding: 24px;
+        border-radius: 14px;
+        box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+      }
+      .hero .intro h2 {
+        font-size: 36px;
+        margin: 0 0 12px;
+      }
+      .cta {
+        display: flex;
+        gap: 12px;
+        margin-top: 18px;
+      }
+      .btn {
+        padding: 10px 16px;
+        border-radius: 10px;
+        border: 0;
+        cursor: pointer;
+        font-weight: 600;
+      }
+      .btn-primary {
+        background: linear-gradient(90deg, var(--accent), #5dd3a1);
+        color: #051225;
+      }
+      .btn-ghost {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        color: var(--muted);
+      }
+      .features {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 18px;
+      }
+      .feature {
+        padding: 14px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.02);
+      }
+      .feature h4 {
+        margin: 6px 0 0;
+        font-size: 15px;
+      }
+      .feature p {
+        margin: 6px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      /* Code block: allow wrapping on small screens and provide a scroll fallback */
+      .sidebar .code {
+        background: rgba(0, 0, 0, 0.28);
+        padding: 12px;
+        border-radius: 10px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: #cfe8ff;
+        font-size: 13px;
+        overflow: auto; /* enable scrolling when needed */
+        white-space: pre-wrap; /* wrap long lines */
+        word-break: break-word; /* break long tokens */
+        max-width: 100%;
+      }
+      .copy {
+        background: transparent;
+        border: 0;
+        color: var(--muted);
+        cursor: pointer;
+        font-weight: 600;
+        margin-left: 8px;
+      }
+      section {
+        margin-top: 22px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+      footer {
+        color: var(--muted);
+        text-align: center;
+        margin-top: 56px;
+        font-size: 13px;
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        padding: 18px 16px;
+        border-radius: 12px;
+        box-shadow: 0 10px 30px rgba(2, 6, 23, 0.45);
+      }
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+        .features {
+          grid-template-columns: repeat(2, 1fr);
+        }
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 580px) {
+        .features {
+          grid-template-columns: 1fr;
+        }
+      }
+      /* subtle entrance */
+      .card {
+        transform: translateY(6px);
+        opacity: 0;
+        animation: enter 600ms ease forwards;
+      }
+      .card:nth-child(1) {
+        animation-delay: 80ms;
+      }
+      .card:nth-child(2) {
+        animation-delay: 160ms;
+      }
+      .card:nth-child(3) {
+        animation-delay: 240ms;
+      }
+      @keyframes enter {
+        to {
+          transform: none;
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="logo" aria-hidden>🐙</div>
+          <div>
+            <h1>Learning GitHub</h1>
+            <p class="lead">
+              A friendly place to learn Git, GitHub, and open-source workflows
+            </p>
+          </div>
+        </div>
+        <nav aria-label="Main">
+          <button
+            class="btn btn-ghost"
+            onclick="
+              document
+                .getElementById('getting')
+                .scrollIntoView({ behavior: 'smooth' })
+            "
+          >
+            Get Started
+          </button>
+        </nav>
+      </header>
+
+      <div class="hero">
+        <div class="card intro">
+          <h2>Master GitHub fundamentals — fast.</h2>
+          <p class="lead">
+            Practical steps, best practices, and hands-on tips to make your
+            first contributions confident and meaningful.
+          </p>
+          <div class="cta">
+            <button
+              class="btn btn-primary"
+              onclick="
+                document
+                  .getElementById('getting')
+                  .scrollIntoView({ behavior: 'smooth' })
+              "
+            >
+              Start Learning
+            </button>
+            <button
+              class="btn btn-ghost"
+              onclick="window.open('https://github.com/', '_blank')"
+            >
+              Open GitHub
+            </button>
+          </div>
+          <div class="features" aria-hidden>
+            <div class="feature">
+              <strong>Commits</strong>
+              <p>Write clear, atomic commits</p>
+            </div>
+            <div class="feature">
+              <strong>Branches</strong>
+              <p>Experiment safely with branches</p>
+            </div>
+            <div class="feature">
+              <strong>PRs</strong>
+              <p>Collaborate through pull requests</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card sidebar">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              margin-bottom: 12px;
+            "
+          >
+            <strong>Quick start</strong>
+            <button class="copy" onclick="copyCmd()">Copy</button>
+          </div>
+          <pre class="code" id="cmd">
+git clone https://github.com/your-username/your-repo.git
+cd your-repo
+git add .
+git commit -m "initial commit"
+git push</pre
+          >
+        </aside>
+      </div>
+
+      <section class="grid">
+        <div class="card">
+          <h3>What is GitHub?</h3>
+          <p style="color: var(--muted); margin-top: 8px">
+            GitHub is a platform built on Git that helps developers track
+            changes, collaborate, and manage projects. It hosts repositories,
+            issues, pull requests, and CI integrations.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Why learn GitHub?</h3>
+          <p style="color: var(--muted); margin-top: 8px">
+            Learning GitHub helps you contribute to open source, showcase your
+            work, and use industry workflows used by teams worldwide.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3 id="getting">Key concepts</h3>
+          <ul style="color: var(--muted); margin-top: 8px">
+            <li><strong>Repositories</strong> — project storage and history</li>
+            <li><strong>Commits</strong> — saved snapshots of changes</li>
+            <li><strong>Branches</strong> — parallel lines of work</li>
+            <li><strong>Pull Requests</strong> — propose and review changes</li>
+            <li><strong>Issues</strong> — track tasks and bugs</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Best practices</h3>
+          <ul style="color: var(--muted); margin-top: 8px">
+            <li>Write meaningful commit messages</li>
+            <li>Use branches for features and fixes</li>
+            <li>Open PRs with clear descriptions</li>
+            <li>Document your projects and README</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer>
+        <div>
+          Happy learning! 🚀 — This repo is for learning GitHub fundamentals.
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      function copyCmd() {
+        const text = document.getElementById("cmd").innerText;
+        navigator.clipboard &&
+          navigator.clipboard.writeText(text).then(
+            () => {
+              alert("Commands copied to clipboard");
+            },
+            () => {
+              alert("Copy failed");
+            },
+          );
+      }
+    </script>
+  </body>
+</html>
